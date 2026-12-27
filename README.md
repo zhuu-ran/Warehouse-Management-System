@@ -82,20 +82,6 @@ sistem-gudang/
 - **Gudang 3D:** visualisasi rak dari data `rak`, `tingkat_rak`, dan `barang` (seret untuk memutar, klik rak untuk detail). Tingkat terisi dihitung dari total stok dibanding total `kapasitas_box`.
 - **Dashboard:** angka naik dengan animasi dan log scan diperbarui otomatis tiap 5 detik.
 
-## API scanner RFID
-```
-POST /sistem-gudang/api/scan.php
-Header: X-API-Key: <scan_api_key>
-Body  : kode_tag, id_scanner, arah (masuk|keluar, opsional)
-```
-Contoh:
-```
-curl -X POST "http://localhost/sistem-gudang/api/scan.php" \
-  -H "X-API-Key: kunci-anda" \
-  -d "kode_tag=TAG-001" -d "id_scanner=1" -d "arah=masuk"
-```
-Tag harus sudah terdaftar di menu RFID tag, dan scanner di menu Scanner. Halaman *Integrasi RFID & scanner* (developer) punya tombol uji kirim.
-
 ## Keamanan yang sudah diterapkan
 Prepared statement di semua query, token CSRF di semua form POST, `password_hash` / `password_verify`, session ID diganti saat login, pembatasan percobaan login (5 kali gagal → tunggu 60 detik), escape output HTML, cookie session `HttpOnly` + `SameSite`, folder `config/ core/ includes/ database/` diblokir lewat `.htaccess`.
 
