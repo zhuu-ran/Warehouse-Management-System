@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# WMS — URL bersih + keamanan dasar (Apache / LiteSpeed, perlu mod_rewrite)
+# ---------------------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "\.(sql|md|log|ini|bak)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1) Jika seseorang membuka alamat lama berekstensi .php (GET), arahkan ke URL bersih.
+    #    THE_REQUEST berisi permintaan asli, jadi rewrite internal di bawah tidak memicu loop.
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \.php[\s?]
+    RewriteRule ^auth/(login|register|logout)\.php$ $1 [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \.php[\s?]
+    RewriteRule ^pages/([A-Za-z0-9_]+)\.php$ $1 [R=301,L]
+
+    # 2) URL bersih -> berkas sebenarnya
+    RewriteRule ^(login|register|logout)/?$ auth/$1.php [L]
+    RewriteRule ^api/([A-Za-z0-9_]+)/?$ api/$1.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php !-f
+    RewriteRule ^([A-Za-z0-9_]+)/?$ pages/$1.php [L]
+</IfModule>
